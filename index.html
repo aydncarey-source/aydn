@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProxyAgent | JVM Proxy Bridge</title>
+  <style>
+    :root {
+      --ink: #19211d;
+      --muted: #687269;
+      --paper: #f4f1e8;
+      --card: #fffdf7;
+      --line: #d8d4c8;
+      --green: #1f6f50;
+      --gold: #d8a33d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background: radial-gradient(circle at 85% 12%, rgba(216,163,61,.14), transparent 22rem), var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    }
+    .shell { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+    .mark {
+      width: 34px; height: 34px; display: grid; place-items: center;
+      border-radius: 10px; color: white; background: var(--green);
+    }
+    .source-link {
+      padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px;
+      background: rgba(255,255,255,.45); font-size: 14px; font-weight: 700; text-decoration: none;
+    }
+    .hero {
+      min-height: 520px; display: grid; grid-template-columns: 1.08fr .92fr;
+      gap: 48px; align-items: center; padding: 64px 0;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px;
+      color: var(--green); font-size: 13px; font-weight: 800;
+      letter-spacing: .12em; text-transform: uppercase;
+    }
+    .eyebrow:before { content: ""; width: 28px; height: 2px; background: var(--gold); }
+    h1 {
+      margin: 0 0 20px; max-width: 720px; font-family: Georgia, serif;
+      font-size: clamp(52px, 8vw, 92px); line-height: .92; letter-spacing: -.065em;
+    }
+    .lede { max-width: 590px; margin: 0 0 30px; color: var(--muted); font-size: 21px; line-height: 1.65; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge {
+      padding: 8px 11px; border: 1px solid var(--line); border-radius: 8px;
+      background: var(--card); font: 12px ui-monospace, monospace;
+    }
+    .terminal {
+      overflow: hidden; border-radius: 18px; background: #17201b;
+      box-shadow: 0 24px 70px rgba(25,33,29,.16); transform: rotate(1deg);
+    }
+    .terminal-bar { display: flex; gap: 7px; padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #657269; }
+    .dot:first-child { background: #df8f79; }
+    .dot:nth-child(2) { background: var(--gold); }
+    .dot:nth-child(3) { background: #78ad89; }
+    pre {
+      margin: 0; min-height: 290px; padding: 24px; white-space: pre-wrap;
+      color: #dfe8e1; font: 14px/1.75 ui-monospace, monospace;
+    }
+    .prompt { color: #78ad89; }
+    .flag { color: #e8c66e; }
+    .features { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; padding-bottom: 64px; }
+    .feature {
+      min-height: 190px; padding: 24px; border: 1px solid var(--line);
+      border-radius: 14px; background: var(--card);
+    }
+    .feature-number {
+      display: block; margin-bottom: 38px; color: var(--gold);
+      font: 700 13px Georgia, serif;
+    }
+    .feature h2 { margin: 0 0 8px; font-size: 18px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    footer {
+      display: flex; justify-content: space-between; padding: 24px 0 40px;
+      border-top: 1px solid var(--line); color: var(--muted); font-size: 13px;
+    }
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; padding: 44px 0; }
+      .features { grid-template-columns: 1fr; }
+      .terminal { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <nav>
+      <div class="brand"><span class="mark">PA</span> ProxyAgent</div>
+      <a class="source-link" href="https://github.com/aydncarey-source/aydn">View source</a>
+    </nav>
+    <main>
+      <section class="hero">
+        <div>
+          <span class="eyebrow">Java JVM agent</span>
+          <h1>Proxy settings, bridged.</h1>
+          <p class="lede">A dependency-free startup agent that gives JVM tools the proxy hosts and credentials they normally get through system properties instead of environment variables.</p>
+          <div class="badges">
+            <span class="badge">Java 8+</span>
+            <span class="badge">No dependencies</span>
+            <span class="badge">HTTP + HTTPS</span>
+          </div>
+        </div>
+        <div class="terminal" aria-label="Java agent command example">
+          <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <pre><span class="prompt">$</span> java <span class="flag">-javaagent</span>:proxy-agent.jar \
+  -jar application.jar
+
+<span class="prompt">$</span> export HTTPS_PROXY=https://user:pass@proxy:8443
+
+<span class="prompt">$</span> gradle build
+<span class="prompt">✓</span> proxy configured by ProxyAgent</pre>
+        </div>
+      </section>
+      <section class="features">
+        <article class="feature">
+          <span class="feature-number">01 / CONFIG</span>
+          <h2>Environment bridge</h2>
+          <p>Maps HTTP_PROXY, HTTPS_PROXY, and NO_PROXY to the JVM properties used for proxy selection.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-number">02 / AUTH</span>
+          <h2>Credential handling</h2>
+          <p>Installs an authenticator for proxy challenges and safely delegates unrelated requests.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-number">03 / CONTROL</span>
+          <h2>Explicit overrides win</h2>
+          <p>Respects proxy properties supplied with -D or JAVA_TOOL_OPTIONS instead of replacing them.</p>
+        </article>
+      </section>
+    </main>
+    <footer><span>ProxyAgent</span><span>Java 8 compatible</span></footer>
+  </div>
+</body>
+</html>
